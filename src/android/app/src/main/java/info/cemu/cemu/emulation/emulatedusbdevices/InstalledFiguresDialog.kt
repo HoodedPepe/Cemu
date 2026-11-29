@@ -39,7 +39,10 @@ fun InstalledFiguresDialog(
 
         installedFigures.forEach { figure ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(figure.name, modifier = Modifier.weight(1f))
+                Text(
+    text = (figure.folders + figure.name).joinToString("/"),
+    modifier = Modifier.weight(1f)
+)
                 IconButton(onClick = { onDelete(figure) }) {
                     Icon(
                         painter = painterResource(R.drawable.ic_delete),

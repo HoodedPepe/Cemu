@@ -66,7 +66,7 @@ namespace NativeEmulatedUSBDevices
 		jmethodID ctrMID = env->GetMethodID(figureClass, "<init>", "(Ljava/lang/String;Ljava/lang/String;)V");
 
 		std::error_code ec;
-		auto installedFigures = fs::directory_iterator(ActiveSettings::GetUserDataPath(figuresPath), ec) |
+		auto installedFigures = fs::recursive_directory_iterator(ActiveSettings::GetUserDataPath(figuresPath), fs::directory_options::skip_permission_denied, ec) |
 								filter([&](const auto& e) { return e.is_regular_file(ec); }) |
 								transform([](const auto& e) { return e.path(); });
 
