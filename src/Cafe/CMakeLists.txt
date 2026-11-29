@@ -655,7 +655,9 @@ if (ENABLE_WAYLAND)
   target_link_libraries(CemuCafe PUBLIC Wayland::Client)
 endif()
 
-if (ENABLE_VCPKG)
+if (ANDROID)
+  # Android does not use the Libusb backend.
+elseif (ENABLE_VCPKG)
   if(WIN32)
     set(PKG_CONFIG_EXECUTABLE "${VCPKG_INSTALLED_DIR}/x64-windows/tools/pkgconf/pkgconf.exe")
   endif()
